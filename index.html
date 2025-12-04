@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rural Education Portal</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.ico">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Playfair+Display:wght@500;700&display=swap');
+
+    body {
+      margin: 0;
+      background: #0e0e12;
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Background Grid */
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.06) 0%, transparent 70%);
+      mask-image: url("80599.jpg");
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      padding: 80px 5%;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 2.5rem;
+      font-weight: 10;
+      color: #ffffff;
+      margin-bottom: -10px;
+      opacity: 0.85;
+    }
+
+    h2 {
+      font-size: 3.7rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #f2e6ee, #9773ff,#0033ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-top: 10px;
+      margin-bottom: 30px;
+    }
+
+    p.subtext {
+      max-width: 650px;
+      margin: 15px auto 35px;
+      font-size: 1rem;
+      font-weight: 300;
+      opacity: 0.6;
+      line-height: 2;
+    }
+
+    .btn-group {
+      margin: 25px 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .btn {
+      padding: 12px 26px;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s;
+      font-weight: 600;
+    }
+
+    .primary-btn {
+      background: linear-gradient(90deg ,#977def,#0033ff);
+      color: white;
+      box-shadow: 0 0 10px rgba(120,120,255,0.4);
+    }
+    .primary-btn:hover { transform: scale(1.05); }
+
+    .secondary-btn {
+      background: transparent;
+      border: 1px solid #f2e6ee;
+      color: #f2e6ee;
+    }
+    .secondary-btn:hover { background: rgba(255,255,255,0.05); }
+
+    /* Section Title */
+    h3.section-title {
+      font-family: "Playfair Display", serif;
+      font-size: 2rem;
+      font-weight: 50;
+      font-style: italic;
+      margin-top: 80px;
+      opacity: 0.9;
+    }
+
+    /* Feature Cards */
+    .features {
+      margin-top: 40px;
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      width: 300px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 28px;
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.25);
+      backdrop-filter: blur(6px);
+      transition: 0.2s;
+      text-align: left;
+      margin-left: 0;
+    }
+
+    .card:hover {
+      border-color: #f2e6ee;
+      transform: translateY(-5px);
+    }
+
+    .card h4 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      font-weight: 550;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #f2edf0, #977def);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card p {
+      opacity: 0.6;
+      font-weight: 300;
+      font-size: 0.90rem;
+      line-height: 1.6;
+    }
+
+    .card button {
+      margin-top: 20px;
+      background: transparent;
+      border: 1px solid #f2e6ee;
+      color: #f2e6ee;
+      padding: 10px 18px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .card button:hover { background: rgba(255,255,255,0.06); }
+
+    /* Header styles */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 5%;
+      position: relative;
+      z-index: 10;
+    }
+
+    .header .left {
+      display: flex;
+      align-items: center;
+    }
+
+    .header .right {
+      display: flex;
+      gap: 15px;
+    }
+
+    .signin-btn, .contact-btn {
+      background: transparent;
+      border: 1px solid #f2e6ee;
+      color: #f2e6ee;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .signin-btn:hover, .contact-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-style: normal;
+      font-size: 2.5rem;
+      font-weight: 400;
+      background: linear-gradient(90deg, #ffffff, #ad97f5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .divider {
+      width: 600px;
+      height: 1px;
+      background: linear-gradient(90deg, #ffffff, #977def);
+      margin: 20px auto;
+      border: none;
+    }
+
+    .popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #1e1e29;
+      color: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(151, 125, 239, 0.5);
+      z-index: 1000;
+    }
+
+    .popup.active {
+      display: block;
+    }
+
+      .popup-option-btn {
+        width: 100%;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(90deg, #977def, #0033ff);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: transform 0.2s ease;
+      }
+
+      .popup-option-01-btn {
+        width: 100%;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        background: transparent;
+        border: 1px solid #f2e6ee;
+        color: #f2e6ee;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: transform 0.2s ease;
+      }
+
+      .popup-option-btn:hover {
+        transform: scale(1.05);
+      }
+
+      .popup h2 {
+        margin-bottom: 1.5rem;
+      }    .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+    }
+
+    .overlay.active {
+      display: block;
+    }
+
+    /* Chatbot Styles */
+    #chatbot-icon {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #977def, #0033ff);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(151, 125, 239, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 35px;
+      transition: 0.3s;
+      z-index: 1001;
+    }
+
+    #chatbot-icon:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 30px rgba(151, 125, 239, 0.8);
+    }
+
+    #chatbot-container {
+      display: none;
+      position: fixed;
+      bottom: 120px;
+      right: 30px;
+      width: 420px;
+      height: 480px;
+      background: transparent;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+      z-index: 1000;
+      overflow: hidden;
+    }
+
+    #chatbot-container.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    #chat-header {
+      background: linear-gradient(135deg, #977def, #0033ff);
+      padding: 20px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: white;
+    }
+
+    #chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #chat-messages::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    #chat-messages::-webkit-scrollbar-thumb {
+      background: rgba(151, 125, 239, 0.5);
+      border-radius: 10px;
+    }
+
+    .chat-message {
+      padding: 12px 16px;
+      border-radius: 12px;
+      max-width: 75%;
+      word-wrap: break-word;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .user-message {
+      align-self: flex-end;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+    }
+
+    .ai-message {
+      align-self: flex-start;
+      background: linear-gradient(135deg, #977def, #0033ff);
+      color: white;
+      border: none;
+    }
+
+    #chat-input-area {
+      display: flex;
+      gap: 10px;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.2);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    #chat-input {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: white;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+    }
+
+    #chat-input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    #chat-input:focus {
+      border-color: #977def;
+    }
+
+    #chat-send {
+      padding: 12px 24px;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #977def, #0033ff);
+      border: none;
+      cursor: pointer;
+      color: white;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    #chat-send:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(151, 125, 239, 0.6);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="grid-bg"></div>
+
+  <div class="container">
+
+    <!-- Add header with sign-in button and logo -->
+    <div class="header">
+      <div class="left">
+        <div class="logo">Ruro</div>
+      </div>
+      <div class="right">
+        <button class="signin-btn" onclick="location.href='login.html'">Sign In</button>
+      </div>
+    </div>
+
+    <h1>Empower Rural Learning</h1>
+    <h2>Unlock Knowledge for Everyone</h2>
+    <!-- Add divider below H1 and H2 -->
+    <div class="divider"></div>
+
+    <p class="subtext">
+      A digital education gateway built for villages across India presenting an 
+      all in one simple platform designed for rural communities.
+    </p>
+
+    <div class="btn-group">
+      <button class="btn primary-btn" id="start-quiz-btn">Start Quiz</button>
+      <button class="btn secondary-btn" id="visit-dashboard-btn">Visit Dashboard</button>
+    </div>
+
+    <h3 class="section-title">What the Portal Offers</h3>
+
+    <div class="features">
+      
+      <div class="card">
+        <h4>Learning Materials</h4>
+        <p>
+          Access simple, easy-to-understand notes, videos, and guides  
+          created for rural students in regional languages.
+        </p>
+        <button onclick="location.href='materials.php'">Explore now →</button>
+      </div>
+
+      <div class="card">
+        <h4>Quizzes</h4>
+        <p>
+          Practice with subject-wise quizzes designed to improve  
+          critical thinking, reasoning, and concept clarity.
+        </p>
+        <button onclick="location.href='login.html'">Explore now →</button>
+      </div>
+
+      <div class="card">
+        <h4>Mentor Support</h4>
+        <p>
+          Connect with certified mentors who guide students  
+          through doubts, career plans, and learning challenges.
+        </p>
+        <button onclick="location.href='contact_form_new.php'">Explore now →</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="popup" id="popup">
+    <h2>How would you like to proceed?</h2>
+    <button id="guest-btn" class="popup-option-01-btn">Continue as Guest</button>
+    <button id="login-btn" class="popup-option-btn">Login</button>
+  </div>
+
+  <!-- Admin Login Popup -->
+  <div id="admin-popup" class="popup">
+    <h3>Admin Login</h3>
+    <form id="admin-login-form" method="POST" action="login_handler.php">
+      <input type="text" name="username" id="admin-username" placeholder="Enter ID" required style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #f2e6ee; background: #1e1e29; color: #fff; border-radius: 8px; font-family: 'Inter', sans-serif;">
+      <input type="password" name="password" id="admin-password" placeholder="Enter Password" required style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #f2e6ee; background: #1e1e29; color: #fff; border-radius: 8px; font-family: 'Inter', sans-serif;">
+      <button type="submit" class="popup-option-btn" style="margin-top: 15px; width: 100%;">Login as Admin</button>
+    </form>
+  </div>
+
+  <script>
+      const startQuizBtn = document.getElementById("start-quiz-btn");
+      const popup = document.getElementById("popup");
+      const overlay = document.getElementById("overlay");
+      const guestBtn = document.getElementById("guest-btn");
+      const loginBtn = document.getElementById("login-btn");
+      
+      const visitDashboardBtn = document.getElementById("visit-dashboard-btn");
+      const adminPopup = document.getElementById("admin-popup");
+
+      startQuizBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        popup.classList.add("active");
+        overlay.classList.add("active");
+      });
+
+      guestBtn.addEventListener("click", () => {
+        window.location.href = `quiz.html?name=Guest&type=guest`;
+      });
+
+      loginBtn.addEventListener("click", () => {
+        window.location.href = 'login.html';
+      });
+
+      visitDashboardBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        adminPopup.classList.add("active");
+        overlay.classList.add("active");
+      });
+
+      overlay.addEventListener("click", () => {
+        popup.classList.remove("active");
+        adminPopup.classList.remove("active");
+        overlay.classList.remove("active");
+      });
+    </script>
+
+    <!-- Chatbot Widget -->
+    <button id="chatbot-icon">💬</button>
+    <div id="chatbot-container">
+      <div id="chat-header">Rural Education Assistant</div>
+      <div id="chat-messages"></div>
+      <div id="chat-input-area">
+        <input id="chat-input" type="text" placeholder="Ask something..." />
+        <button id="chat-send">Send</button>
+      </div>
+    </div>
+
+    <script>
+      const chatIcon = document.getElementById("chatbot-icon");
+      const chatContainer = document.getElementById("chatbot-container");
+      const chatMessages = document.getElementById("chat-messages");
+      const chatInput = document.getElementById("chat-input");
+      const chatSend = document.getElementById("chat-send");
+      const BACKEND_URL = "http://localhost:5000/chat";
+
+      chatIcon.addEventListener("click", () => {
+        chatContainer.classList.toggle("active");
+      });
+
+      async function sendMessage() {
+        const userMsg = chatInput.value.trim();
+        if (!userMsg) return;
+
+        // Display user message
+        const userDiv = document.createElement("div");
+        userDiv.className = "chat-message user-message";
+        userDiv.textContent = userMsg;
+        chatMessages.appendChild(userDiv);
+        chatInput.value = "";
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        try {
+          const res = await fetch(BACKEND_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: userMsg })
+          });
+          const data = await res.json();
+
+          // Display AI message
+          const aiDiv = document.createElement("div");
+          aiDiv.className = "chat-message ai-message";
+          aiDiv.textContent = data.reply;
+          chatMessages.appendChild(aiDiv);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        } catch (error) {
+          const errorDiv = document.createElement("div");
+          errorDiv.className = "chat-message ai-message";
+          errorDiv.textContent = "Error connecting to server";
+          chatMessages.appendChild(errorDiv);
+        }
+      }
+
+      chatSend.addEventListener("click", sendMessage);
+      chatInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") sendMessage();
+      });
+    </script>
+</body>
+</html>

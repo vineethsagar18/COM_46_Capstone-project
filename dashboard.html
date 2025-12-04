@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard - Rural Education Portal</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Playfair+Display:wght@500;700&display=swap');
+    body {
+      margin: 0;
+      background: #0e0e12;
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    a {
+      color: #977def;
+      font-size: 1.1rem;
+      text-decoration: none;
+      border: 2px solid #977def;
+      padding: 8px 20px;
+      border-radius: 25px;
+      transition: background-color 0.3s ease;
+    }
+    a:hover {
+      background-color: #977def;
+      color: #fff;
+    }
+    /* Updated layout styles */
+    body {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 2rem;
+    }
+
+    .left-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin-right: 2rem;
+    }
+
+    .right-section {
+      flex: 1;
+      background: #1e1e29;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(151, 125, 239, 0.5);
+    }
+
+    #quiz-section {
+      background: #1e1e29;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(151, 125, 239, 0.5);
+    }
+
+    #resources-section {
+      background: none;
+      padding: 0;
+      box-shadow: none;
+    }
+
+    #resources-section h2 {
+      margin-bottom: 1rem;
+    }
+
+    .resource-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .resource-item {
+      color: #ccc;
+      font-size: 1rem;
+      border-bottom: 1px solid #444;
+      padding-bottom: 0.5rem;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    header img.logo {
+      height: 40px;
+      cursor: pointer;
+    }
+    header a.home-link {
+      color: #977def;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      border: 2px solid #977def;
+      padding: 6px 12px;
+      border-radius: 20px;
+      transition: background-color 0.3s ease;
+    }
+    header a.home-link:hover {
+      background-color: #977def;
+      color: #fff;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    section {
+      margin-bottom: 3rem;
+    }
+    .quiz-cards {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .card {
+      background: #1e1e29;
+      border-radius: 12px;
+      width: 280px;
+      padding: 1.5rem;
+      box-shadow: 0 0 10px rgba(151,125,239,0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 {
+      margin-top: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #b299f7;
+    }
+    .card p {
+      flex-grow: 1;
+      font-size: 1rem;
+      color: #ccc;
+      margin-bottom: 1rem;
+    }
+    .card button {
+      background-color: #977def;
+      border: none;
+      border-radius: 30px;
+      color: white;
+      padding: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    .card button:hover {
+      background-color: #7700ff;
+    }
+    .history-list {
+      max-width: 800px;
+      margin: 0 auto;
+      color: #aaa;
+    }
+    .history-list h3 {
+      font-family: 'Playfair Display', serif;
+      color: #b299f7;
+    }
+    .resource-list {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .resource-card {
+      background: #1e1e29;
+      padding: 1rem 1.25rem;
+      width: 250px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(151,125,239,0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .resource-card h4 {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      color: #b299f7;
+    }
+    .resource-card p {
+      font-size: 0.9rem;
+      color: #ccc;
+      flex-grow: 1;
+    }
+    .resource-card span {
+      font-size: 0.8rem;
+      color: #888;
+      font-weight: 600;
+    }
+    .resource-card button {
+      background-color: #977def;
+      border: none;
+      border-radius: 20px;
+      color: white;
+      padding: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .resource-card button:hover {
+      background-color: #7700ff;
+    }
+    form.contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      color: #ccc;
+    }
+    form.contact-form label {
+      font-weight: 600;
+      font-size: 1rem;
+      text-align: left;
+    }
+    form.contact-form input,
+    form.contact-form textarea {
+      background-color: #0e0e12;
+      border: 1px solid #6155b7;
+      border-radius: 8px;
+      color: #eee;
+      padding: 10px;
+      font-size: 1rem;
+      resize: vertical;
+    }
+    form.contact-form button {
+      align-self: flex-start;
+      background-color: #977def;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 25px;
+      font-weight: 600;
+      cursor: pointer;
+      color: white;
+      transition: background-color 0.3s ease;
+    }
+    form.contact-form button:hover {
+      background-color: #7700ff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="80559.jpg" alt="Logo" class="logo" />
+    <a href="index.html" class="home-link">Back to Home</a>
+  </header>
+  <main>
+    <h1>Student Dashboard</h1>
+
+    <div class="left-section">
+      <section id="quiz-section">
+        <h2>Quizzes</h2>
+        <div class="quiz-cards">
+          <div class="card" id="math-card">
+            <h3>Mathematics</h3>
+            <p>Test your math skills with this quiz covering basic concepts and problems.</p>
+            <button onclick="startQuiz('mathematics')">Start Quiz</button>
+          </div>
+          <div class="card" id="science-card">
+            <h3>Science</h3>
+            <p>Explore the world of physics, chemistry and biology with this science quiz.</p>
+            <button onclick="startQuiz('science')">Start Quiz</button>
+          </div>
+          <div class="card" id="social-card">
+            <h3>Social Science</h3>
+            <p>Learn about geography, history and social studies in this quiz section.</p>
+            <button onclick="startQuiz('social_science')">Start Quiz</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="resources-section">
+        <h2>Learning Resources</h2>
+        <div class="resource-list">
+          <div class="resource-item">Mathematics Course: Basic math concepts and problem-solving strategies.</div>
+          <div class="resource-item">Science Course: Fundamental principles of physics, chemistry, and biology.</div>
+          <div class="resource-item">Social Science Course: History, geography, and society basics for students.</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="right-section">
+      <section id="contact-section">
+        <h2>Contact Mentor</h2>
+        <form class="contact-form" action="contact_submit.php" method="POST">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" required />
+
+          <label for="email">Your Email</label>
+          <input type="email" id="email" name="email" required />
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+
+          <button type="submit">Send Message</button>
+        </form>
+      </section>
+    </div>
+  </main>
+<script>
+  function startQuiz(subject) {
+    // Redirect to subject quiz page, passing subject param
+    window.location.href = subject + '_quiz.html';
+  }
+
+  // Placeholder: Fetch and display test history via AJAX/fetch or on load
+  document.addEventListener('DOMContentLoaded', () => {
+    const historyContainer = document.getElementById('history-container');
+    // TODO: Load from XML / server with PHP script and update UI accordingly
+    historyContainer.innerHTML = '<p>Your test history will appear here after taking quizzes.</p>';
+  });
+</script>
+</body>
+</html>

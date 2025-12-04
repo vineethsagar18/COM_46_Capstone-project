@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up - Ruro</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Playfair+Display:wght@500;700&display=swap');
+    body {
+      margin: 0;
+      background: #0e0e12;
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .left, .right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+    .left {
+      color: #fff;
+      background: transparent;
+    }
+    .right {
+      background: url('img-2.png') no-repeat center center/cover;
+      position: relative;
+    }
+    .right::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 2.5rem;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+    form {
+      width: 100%;
+      max-width: 350px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    label {
+      font-weight: 600;
+      margin-bottom: 0.05rem; /* Reduced margin */
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="password"] {
+      background-color: #0e0e12; /* Match background color */
+      border: 1px solid #ffffff; /* White border */
+      color: #ffffff; /* White text color */
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    button {
+      padding: 12px;
+      font-size: 1rem;
+      border-radius: 30px;
+      background: linear-gradient(90deg, #977def,#0033ff);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 20px;
+      box-shadow: 0 0 10px rgba(120,120,255,0.4);
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+    .toggle-link {
+      color: #977def;
+      margin-top: 1rem;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="left">
+    <h1>Create Account</h1>
+    <form action="signin_handler.php" method="POST">
+      <label for="name">User Name</label>
+      <input type="text" id="name" placeholder="Who Are You?" name="name" required />
+      
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="name@domain.com" name="email" required />
+      
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" placeholder="(+91) 1234567890" name="phone" required />
+      
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Your Secret Key" name="password" required />
+      
+      <button type="submit">Sign Up</button>
+    </form>
+    <p style="color:#e6e6e6;">Already a Ruro user? <a href="login.html" style="color:#c7b8f4; text-decoration:none;">Login</a></p>
+  </div>
+  <div class="right"></div>
+</body>
+</html>

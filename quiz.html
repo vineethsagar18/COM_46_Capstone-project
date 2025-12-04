@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz - Ruro</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: #0e0e12;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #quiz-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+      box-sizing: border-box;
+      flex-grow: 1;
+      position: relative;
+    }
+
+    #timer {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #977def;
+    }
+
+    #info-box {
+      display: none; /* Removed the "Answer the question below" box */
+    }
+
+    .progress-bar {
+      display: none; /* Removed the progress bar below the questions */
+    }
+
+    #question {
+      font-weight: 600;
+      text-align: center;
+      font-size: 1.8rem;
+      margin: 4rem 0 2rem 0;
+      text-transform: uppercase;
+    }
+
+    #options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      justify-items: stretch;
+      margin-top: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .option-btn {
+      background: transparent;
+      border: 1px solid #f2e6ee;
+      color: #f2e6ee;
+      border-radius: 8px;
+      padding: 1rem 2.5rem;
+      font-size: 1rem;
+      font-weight: 400;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+      width: 100%;
+      min-height: 60px;
+      text-align: center;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-btn:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .option-btn.selected {
+      background: linear-gradient(90deg, #977def, #0033ff);
+      color: white;
+      border-color: #0033ff;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: auto;
+    }
+
+    .primary-btn {
+      background: linear-gradient(90deg, #977def, #0033ff);
+      color: white;
+      box-shadow: 0 0 10px rgba(120, 120, 255, 0.4);
+      border: none;
+      border-radius: 30px;
+      padding: 1rem 2.5rem;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: transform 0.2s ease;
+    }
+
+    .primary-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .secondary-btn {
+      background: transparent;
+      border: 1px solid #f2e6ee;
+      color: #f2e6ee;
+      border-radius: 30px;
+      padding: 1rem 2.5rem;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+
+    .secondary-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .bottom-progress-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      background: linear-gradient(90deg, #977def, #0033ff);
+    }
+
+    #user-info {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #fff;
+    }
+  </style>
+</head>
+  <body>
+    <div id="quiz-container">
+      <div id="timer"></div>
+      <h2 id="question">Loading...</h2>
+      <div class="progress-bar">
+        <div id="progress"></div>
+      </div>
+      <div id="options">
+        <!-- Options will be dynamically added here -->
+      </div>
+      <div class="btn-group">
+        <button class="secondary-btn" id="prev-btn" disabled>Previous Question</button>
+        <button class="primary-btn" id="next-btn" disabled>Next Question</button>
+      </div>
+    </div>
+    <div class="bottom-progress-bar" id="bottom-progress"></div>
+    <script>
+      const questions = [
+    {
+      question: "A farmer sells 40% of his wheat at a profit of 20% and the remaining at a loss of 10%. If his total profit is ₹360 and the total quantity of wheat is 100 kg, what is the cost price per kg?",
+      options: ["₹8", "₹9", "₹10", "₹12"],
+      answer: 2
+    },
+    {
+      question: "You are managing a village learning center where only one computer works. Five students need to complete a 20-minute digital quiz before 6 PM. It is already 4:50 PM. What is the most efficient strategy?",
+      options: [
+        "Allow the fastest students to attempt first",
+        "Shorten each student’s test time to 10 minutes",
+        "Create two batches and rotate quickly",
+        "Let students start answers on paper"
+      ],
+      answer: 1
+    },
+    {
+      question: "A pipe fills a tank in 6 hours while another pipe empties it in 9 hours. If both are opened together, how long will it take to fill the tank?",
+      options: ["12 hours", "18 hours", "9 hours", "15 hours"],
+      answer: 3
+    },
+    {
+      question: "A rural school introduces a digital course. Usage stats show: Week 1: 120 students, Week 2: 150 students, Week 3: 210 students. What is the average percentage growth per week?",
+      options: ["20%", "25%", "30%", "40%"],
+      answer: 2
+    },
+    {
+      question: "You see that a student copied answers during an online test, but reporting them might make them lose scholarship eligibility. What is the most balanced action?",
+      options: [
+        "Ignore the situation",
+        "Immediately report them",
+        "Talk privately and arrange a retest",
+        "Tell the teacher without giving details"
+      ],
+      answer: 2
+    },
+    {
+      question: "Four students—A, B, C, and D—want to use the school laptop. A will only use it after C. B must be first or second. D refuses to go before C. Which order is possible?",
+      options: [
+        "B, C, A, D",
+        "C, B, A, D",
+        "B, A, C, D",
+        "A, B, C, D"
+      ],
+      answer: 0
+    },
+    {
+      question: "A student struggles to understand English instructions on a learning platform. What is the most inclusive solution?",
+      options: [
+        "Ask them to use Google Translate",
+        "Add bilingual regional-language support",
+        "Ask them to first learn English basics",
+        "Provide English audio-only instructions"
+      ],
+      answer: 1
+    },
+    {
+      question: "A community center buys 12 tablets at ₹7,500 each. They get a 10% discount and pay 18% GST on the discounted price. What is the final payable amount?",
+      options: ["₹93,780", "₹95,040", "₹96,120", "₹98,280"],
+      answer: 2
+    },
+    {
+      question: "You must design a quiz feature for students with unstable internet. What is the most effective technical approach?",
+      options: [
+        "Add high-resolution animations",
+        "Store quiz offline and sync when online",
+        "Use auto-playing videos",
+        "Increase quiz timer to reduce load"
+      ],
+      answer: 1
+    },
+    {
+      question: "A bar graph shows student scores increasing by 10% every month for three months. If the starting score is 60, what is the final score after three months?",
+      options: ["78.6", "79.2", "80", "88"],
+      answer: 0
+    }
+  ];
+
+      let currentQuestion = 0;
+      let score = 0;
+      const answers = Array(questions.length).fill(null);
+
+      const questionElem = document.getElementById("question");
+      const optionsContainer = document.getElementById("options");
+      const progressBar = document.getElementById("progress");
+      const bottomProgressBar = document.querySelector(".bottom-progress-bar");
+      const nextBtn = document.getElementById("next-btn");
+      const prevBtn = document.getElementById("prev-btn");
+
+      let timerInterval;
+
+      function startTimer() {
+        const timerElem = document.getElementById("timer");
+        let timeLeft = 60; // 1 minute
+
+        timerElem.textContent = `Time Left: ${timeLeft}s`;
+
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          timerElem.textContent = `Time Left: ${timeLeft}s`;
+
+          if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            nextBtn.click(); // Automatically move to the next question
+          }
+        }, 1000);
+      }
+
+      function loadQuestion() {
+        clearInterval(timerInterval); // Reset timer for the new question
+        startTimer();
+
+        const questionData = questions[currentQuestion];
+        questionElem.textContent = questionData.question;
+        optionsContainer.innerHTML = "";
+        nextBtn.disabled = true;
+        prevBtn.disabled = currentQuestion === 0;
+
+        questionData.options.forEach((option, index) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.textContent = option;
+          btn.onclick = () => selectOption(index);
+          if (answers[currentQuestion] === index) {
+            btn.classList.add("selected");
+            nextBtn.disabled = false;
+          }
+          optionsContainer.appendChild(btn);
+        });
+
+        const progress = ((currentQuestion + 1) / questions.length) * 100;
+        progressBar.style.width = `${progress}%`;
+        bottomProgressBar.style.width = `${progress}%`;
+      }
+
+      function selectOption(index) {
+        answers[currentQuestion] = index;
+        Array.from(optionsContainer.children).forEach((btn, i) => {
+          btn.classList.toggle("selected", i === index);
+        });
+        nextBtn.disabled = false;
+      }
+
+      nextBtn.onclick = () => {
+        if (currentQuestion < questions.length - 1) {
+          currentQuestion++;
+          loadQuestion();
+        } else {
+          finishQuiz();
+        }
+      };
+
+      prevBtn.onclick = () => {
+        if (currentQuestion > 0) {
+          currentQuestion--;
+          loadQuestion();
+        }
+      };
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const username = urlParams.get("name") || "Guest";
+      const userType = urlParams.get("type") || "guest";
+
+      document.getElementById("quiz-container").insertAdjacentHTML(
+        "afterbegin",
+        `<div id="user-info">Welcome, ${username}!</div>`
+      );
+
+      function finishQuiz() {
+        score = answers.reduce((acc, answer, index) => acc + (answer === questions[index].answer ? 1 : 0), 0);
+        const percentage = (score / questions.length) * 100;
+        
+        // Store questions and answers in localStorage for result page
+        localStorage.setItem('quizAnswers', JSON.stringify(answers));
+        localStorage.setItem('quizQuestions', JSON.stringify(questions));
+        
+        window.location.href = `result.html?name=${encodeURIComponent(username)}&score=${percentage}&type=${userType}`;
+      }
+
+      loadQuestion();
+    </script>
+  </body>
+</html>

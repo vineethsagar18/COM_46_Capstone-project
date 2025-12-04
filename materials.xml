@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<materials>
+  <material>
+    <folder>material_1763981011</folder>
+    <cover_image>uploads/cover_1763981011_InnovateX.png</cover_image>
+    <link/>
+    <title>Web Tech Module-01</title>
+    <description>This is basic HTML</description>
+    <subject>HTML</subject>
+    <uploaded_at>2025-11-24 11:43:31</uploaded_at>
+    <downloads>1</downloads>
+  </material>
+  <material>
+    <folder>material_1763993462</folder>
+    <cover_image>uploads/cover_1763993462_Home-Swap-Website-Design-by-Nixtio-on-Dribbble-11-23-2025_07_12_PM.png</cover_image>
+    <link/>
+    <title>DBMS Material</title>
+    <description>This is a simple subject</description>
+    <subject>Database</subject>
+    <uploaded_at>2025-11-24 15:11:02</uploaded_at>
+    <downloads>0</downloads>
+  </material>
+</materials>

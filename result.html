@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Result - Ruro</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Playfair+Display:wght@400;500;700&display=swap');
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: #0e0e12;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    .result {
+      text-align: center;
+      max-width: 600px;
+    }
+    .result h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .result h2 {
+      font-size: 2rem;
+      background: linear-gradient(90deg,#f2e6ee, #977def, #0033ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+    .result p {
+      color: #ccc;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin: 1rem 0;
+    }
+    .meter {
+      width: 100%;
+      max-width: 500px;
+      height: 30px;
+      background: #1e1e29;
+      border-radius: 15px;
+      overflow: hidden;
+      margin: 1.5rem auto;
+      position: relative;
+      border: 2px solid #2a2a3a;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+    .meter div {
+      height: 100%;
+      background: linear-gradient(90deg, #977def, #0033ff);
+      width: 0;
+      transition: width 1s ease-out;
+      border-radius: 13px;
+      box-shadow: 0 0 20px rgba(151, 125, 239, 0.6);
+      position: relative;
+    }
+    .meter-labels {
+      display: flex;
+      justify-content: space-between;
+      max-width: 500px;
+      margin: 0.5rem auto 0;
+      font-size: 0.85rem;
+      color: #888;
+    }
+    .meter-labels span {
+      font-weight: 500;
+    }
+    .score-display {
+      font-size: 3rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #977def, #0033ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 1rem 0;
+    }
+    .actions {
+      margin-top: 2rem;
+    }
+    .actions a {
+      background: transparent;
+      border: 1px solid #f2e6ee;
+      color: #f2e6ee;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 10px 24px;
+      border-radius: 20px;
+      transition: background-color 0.3s ease;
+      display: inline-block;
+    }
+    .actions a:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    #answers-section {
+      display: none;
+      margin-top: 2rem;
+      max-width: 800px;
+      text-align: left;
+    }
+    .answer-item {
+      background: #1e1e29;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      border-left: 4px solid #977def;
+    }
+    .answer-item.correct {
+      border-left-color: #4caf50;
+    }
+    .answer-item.incorrect {
+      border-left-color: #f44336;
+    }
+    .answer-item h4 {
+      margin: 0 0 0.5rem 0;
+      color: #977def;
+    }
+    .answer-item p {
+      margin: 0.3rem 0;
+      font-size: 0.9rem;
+    }
+    .answer-item .user-answer {
+      color: #fff;
+    }
+    .answer-item .correct-answer {
+      color: #4caf50;
+    }
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      overflow-y: auto;
+    }
+    .popup-overlay.active {
+      display: block;
+    }
+    .popup-content {
+      position: relative;
+      width: 90%;
+      max-width: 800px;
+      margin: 2rem auto;
+      background: #0e0e12;
+      padding: 2rem;
+      border-radius: 12px;
+      border: 2px solid #977def;
+    }
+    .popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .popup-header h2 {
+      margin: 0;
+      color: #977def;
+    }
+    .close-btn {
+      background: transparent;
+      border: 2px solid #977def;
+      color: #977def;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .close-btn:hover {
+      background: #977def;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="result">
+    <h1>Quiz Result</h1>
+    <h2 id="user-name">Loading...</h2>
+    <p id="description">Great effort! Your dedication to learning shows in your performance. Keep practicing to improve your skills and knowledge.</p>
+    <div class="score-display" id="score-display">0%</div>
+    <div class="meter">
+      <div id="meter-bar"></div>
+    </div>
+    <div class="meter-labels">
+      <span>0%</span>
+      <span>50%</span>
+      <span>100%</span>
+    </div>
+    <p id="result-text">Loading...</p>
+  </div>
+  <div class="popup-overlay" id="popup-overlay">
+    <div class="popup-content">
+      <div class="popup-header">
+        <h2>Quiz Review</h2>
+        <button class="close-btn" id="close-popup">Close</button>
+      </div>
+      <div id="answers-section"></div>
+    </div>
+  </div>
+  <div class="actions">
+    <a href="index.html">Back to Home</a>
+  </div>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const name = urlParams.get("name") || "Guest";
+    const score = parseFloat(urlParams.get("score")) || 0;
+    const userType = urlParams.get("type") || "guest";
+
+    document.getElementById("user-name").textContent = `Congratulations, ${name}!`;
+
+    const meterBar = document.getElementById("meter-bar");
+    const resultText = document.getElementById("result-text");
+    const scoreDisplay = document.getElementById("score-display");
+
+    // Animate score display
+    let currentScore = 0;
+    const targetScore = Math.round(score);
+    const increment = targetScore / 50; // 50 steps for animation
+    const scoreInterval = setInterval(() => {
+      currentScore += increment;
+      if (currentScore >= targetScore) {
+        currentScore = targetScore;
+        clearInterval(scoreInterval);
+      }
+      scoreDisplay.textContent = `${Math.round(currentScore)}%`;
+    }, 20);
+
+    // Animate meter bar
+    setTimeout(() => {
+      meterBar.style.width = `${score}%`;
+    }, 100);
+
+    if (score < 50) {
+      resultText.textContent = `Bad (${score}%)`;
+    } else if (score < 80) {
+      resultText.textContent = `Average (${score}%)`;
+    } else {
+      resultText.textContent = `Very Good (${score}%)`;
+    }
+
+    // Save result to XML via PHP
+    fetch("save_result.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: `name=${encodeURIComponent(name)}&score=${score}&type=${userType}`
+    }).catch((err) => console.error("Error saving result:", err));
+
+    // Get answers from localStorage
+    const userAnswers = JSON.parse(localStorage.getItem('quizAnswers') || '[]');
+    const questions = JSON.parse(localStorage.getItem('quizQuestions') || '[]');
+
+    console.log('User Answers:', userAnswers);
+    console.log('Questions:', questions);
+
+    // Close popup functionality
+    document.getElementById('close-popup').addEventListener('click', function() {
+      document.getElementById('popup-overlay').classList.remove('active');
+    });
+
+    // Close popup when clicking outside
+    document.getElementById('popup-overlay').addEventListener('click', function(e) {
+      if (e.target === this) {
+        this.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>
